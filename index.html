@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mühendislik Hesap Makinesi</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="container">
+        <div class="calculator">
+            <div class="display-container">
+                <div class="history" id="history"></div>
+                <input type="text" class="display" id="display" readonly placeholder="0">
+            </div>
+
+            <div class="mode-toggle">
+                <button class="mode-btn active" id="deg-btn" onclick="setMode('deg')">DEG</button>
+                <button class="mode-btn" id="rad-btn" onclick="setMode('rad')">RAD</button>
+            </div>
+
+            <div class="keypad">
+                <!-- Scientific Functions -->
+                <button class="btn func" onclick="appendFunction('sin(')">sin</button>
+                <button class="btn func" onclick="appendFunction('cos(')">cos</button>
+                <button class="btn func" onclick="appendFunction('tan(')">tan</button>
+                <button class="btn func" onclick="appendFunction('log(')">log</button>
+                <button class="btn func" onclick="appendFunction('ln(')">ln</button>
+
+                <button class="btn func" onclick="appendFunction('sqrt(')">√</button>
+                <button class="btn func" onclick="appendOperator('^')">xʸ</button>
+                <button class="btn func" onclick="appendFunction('pi')">π</button>
+                <button class="btn func" onclick="appendFunction('e')">e</button>
+                <button class="btn func" onclick="appendOperator('!')">!</button>
+
+                <button class="btn func" onclick="appendOperator('(')">(</button>
+                <button class="btn func" onclick="appendOperator(')')">)</button>
+                <button class="btn func" onclick="calculatePercentage()">%</button>
+                <button class="btn clear" onclick="clearDisplay()">AC</button>
+                <button class="btn delete" onclick="deleteLast()">⌫</button>
+
+                <!-- Numbers and Basic Operators -->
+                <button class="btn num" onclick="appendNumber('7')">7</button>
+                <button class="btn num" onclick="appendNumber('8')">8</button>
+                <button class="btn num" onclick="appendNumber('9')">9</button>
+                <button class="btn operator span-2" onclick="appendOperator('/')">÷</button>
+
+                <button class="btn num" onclick="appendNumber('4')">4</button>
+                <button class="btn num" onclick="appendNumber('5')">5</button>
+                <button class="btn num" onclick="appendNumber('6')">6</button>
+                <button class="btn operator span-2" onclick="appendOperator('*')">×</button>
+
+                <button class="btn num" onclick="appendNumber('1')">1</button>
+                <button class="btn num" onclick="appendNumber('2')">2</button>
+                <button class="btn num" onclick="appendNumber('3')">3</button>
+                <button class="btn operator span-2" onclick="appendOperator('-')">-</button>
+
+                <button class="btn num" onclick="appendNumber('0')">0</button>
+                <button class="btn num" onclick="appendNumber('.')">.</button>
+                <button class="btn equal" onclick="calculate()">=</button>
+                <button class="btn operator span-2" onclick="appendOperator('+')">+</button>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>
